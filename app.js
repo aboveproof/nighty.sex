@@ -4,6 +4,10 @@
     { file: 'proposal.jpg', src: '/asset/proposal.jpg', mime: 'image/jpeg', alt: 'Proposal' },
     { file: 'wedding.jpg', src: '/asset/wedding.jpg', mime: 'image/jpeg', alt: 'Wedding' },
     { file: 'paris.jpg', src: '/asset/paris.jpg', mime: 'image/jpeg', alt: 'Paris' },
+    { file: 'tokyo.jpg', src: '/asset/tokyo.jpg', mime: 'image/jpeg', alt: 'Tokyo' },
+    { file: 'rome.jpg', src: '/asset/rome.jpg', mime: 'image/jpeg', alt: 'Rome' },
+    { file: 'alps.jpg', src: '/asset/alps.jpg', mime: 'image/jpeg', alt: 'Swiss Alps' },
+    { file: 'mexico.jpg', src: '/asset/mexico.jpg', mime: 'image/jpeg', alt: 'Mexico' },
   ];
 
   const viewerShell = document.getElementById('viewer-shell');
