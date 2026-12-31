@@ -6,7 +6,7 @@
     { file: 'paris.jpg', src: '/asset/paris.jpg', mime: 'image/jpeg', alt: 'Paris' },
   ];
 
-  const viewerCard = document.getElementById('viewer-card');
+  const viewerShell = document.getElementById('viewer-shell');
   const gridView = document.getElementById('grid-view');
   const gridContainer = document.getElementById('grid-container');
 
@@ -137,7 +137,7 @@
   }
 
   function setGridMode(showGrid) {
-    viewerCard.classList.toggle('hidden', showGrid);
+    viewerShell.classList.toggle('hidden', showGrid);
     gridView.classList.toggle('hidden', !showGrid);
   }
 

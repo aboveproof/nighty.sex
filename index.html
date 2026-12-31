@@ -55,8 +55,15 @@
 </head>
 <body>
   <main class="viewport">
-    <!-- Centered Preview Modal -->
-    <section id="viewer-card" class="viewer-card" aria-live="polite">
+    <div id="viewer-shell" class="viewer-shell">
+      <button id="btn-prev" class="side-nav" type="button" title="Previous image" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Centered Preview Modal -->
+      <section id="viewer-card" class="viewer-card" aria-live="polite">
       <header class="card-header">
         <h1 id="file-name" class="file-name">paris.jpg</h1>
 
@@ -100,19 +107,7 @@
 
       <!-- Image Stage -->
       <div id="stage" class="stage">
-        <button id="btn-prev" class="nav-arrow nav-prev" type="button" aria-label="Previous image">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
-
         <img id="stage-img" class="stage-img" src="/asset/paris.jpg" alt="Paris" />
-
-        <button id="btn-next" class="nav-arrow nav-next" type="button" aria-label="Next image">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
       </div>
 
       <!-- Thumbnail Strip -->
@@ -120,7 +115,14 @@
         <div id="filmstrip" class="filmstrip" role="tablist" aria-label="Images"></div>
         <span id="file-info" class="file-info"></span>
       </footer>
-    </section>
+      </section>
+
+      <button id="btn-next" class="side-nav" type="button" title="Next image" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
 
     <!-- All Images Grid -->
     <section id="grid-view" class="grid-view hidden" aria-label="All images">

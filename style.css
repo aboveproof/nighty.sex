@@ -38,9 +38,50 @@ html, body {
   background-color: var(--bg);
 }
 
+/* Viewer Shell with Always-Visible Side Scroll Buttons */
+.viewer-shell {
+  width: 100%;
+  max-width: 660px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.side-nav {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: #d4d4d8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+.side-nav:hover {
+  background-color: #14151b;
+  border-color: var(--border-hover);
+  color: #ffffff;
+}
+
+.side-nav:active {
+  transform: scale(0.95);
+}
+
+.side-nav svg {
+  width: 18px;
+  height: 18px;
+}
+
 /* Centered OLED Modal */
 .viewer-card {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   max-width: 540px;
   background-color: var(--surface);
   border: 1px solid var(--border);
@@ -149,43 +190,6 @@ html, body {
 .stage-img.is-loading {
   opacity: 0.4;
 }
-
-.nav-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(0, 0, 0, 0.65);
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.16s ease, background-color 0.14s ease;
-  backdrop-filter: blur(8px);
-  z-index: 2;
-}
-
-.stage:hover .nav-arrow,
-.stage:focus-within .nav-arrow {
-  opacity: 1;
-}
-
-.nav-arrow:hover {
-  background: rgba(20, 20, 24, 0.9);
-}
-
-.nav-arrow svg {
-  width: 16px;
-  height: 16px;
-}
-
-.nav-prev { left: 10px; }
-.nav-next { right: 10px; }
 
 /* Bottom Thumbnail Strip */
 .card-footer {
@@ -373,9 +377,17 @@ html, body {
   transform: translateX(-50%) translateY(0);
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .viewport {
     padding: 12px;
+  }
+  .viewer-shell {
+    gap: 8px;
+  }
+  .side-nav {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
   }
   .viewer-card {
     padding: 12px;
@@ -383,8 +395,5 @@ html, body {
   }
   .file-meta {
     display: none;
-  }
-  .nav-arrow {
-    opacity: 0.85;
   }
 }
