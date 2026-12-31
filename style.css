@@ -9,9 +9,10 @@
   --surface: #070709;
   --stage-bg: #0c0e13;
   --border: #202127;
-  --border-hover: #383a44;
+  --border-hover: #3a3c47;
   --text: #f3f4f6;
   --muted: #8b8f99;
+  --glow: rgba(255, 255, 255, 0.04);
 }
 
 html, body {
@@ -28,20 +29,31 @@ html, body {
   display: none !important;
 }
 
+/* Subtle Ambient Glow sampled from active photo */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle 460px at 50% 48%, var(--glow), transparent 72%);
+  transition: background 0.6s ease;
+}
+
 .viewport {
+  position: relative;
+  z-index: 1;
   min-height: 100dvh;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background-color: var(--bg);
 }
 
 /* Viewer Shell with Always-Visible Side Scroll Buttons */
 .viewer-shell {
   width: 100%;
-  max-width: 660px;
+  max-width: 670px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -70,7 +82,7 @@ html, body {
 }
 
 .side-nav:active {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
 .side-nav svg {
@@ -82,7 +94,7 @@ html, body {
 .viewer-card {
   flex: 1;
   min-width: 0;
-  max-width: 540px;
+  max-width: 550px;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -156,6 +168,11 @@ html, body {
   color: #ffffff;
 }
 
+.icon-btn.is-active {
+  background-color: #1c1e26;
+  color: #ffffff;
+}
+
 .icon-btn svg {
   width: 15px;
   height: 15px;
@@ -184,11 +201,37 @@ html, body {
   object-fit: contain;
   border-radius: 12px;
   cursor: zoom-in;
-  transition: opacity 0.16s ease;
+  transition: opacity 0.18s ease;
 }
 
 .stage-img.is-loading {
-  opacity: 0.4;
+  opacity: 0.45;
+}
+
+/* Slideshow Progress Hairline */
+.slide-progress {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.slide-progress.active {
+  opacity: 1;
+}
+
+.slide-progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
 }
 
 /* Bottom Thumbnail Strip */
@@ -222,8 +265,8 @@ html, body {
   overflow: hidden;
   cursor: pointer;
   flex-shrink: 0;
-  opacity: 0.55;
-  transition: opacity 0.15s ease, border-color 0.15s ease;
+  opacity: 0.52;
+  transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 
 .thumb-btn:hover {
@@ -334,24 +377,184 @@ html, body {
   padding: 0 2px;
 }
 
-/* Fullscreen Lightbox */
+/* Fullscreen Interactive Zoom & Pan Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.94);
+  background: rgba(0, 0, 0, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lb-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 72px 76px;
+  cursor: zoom-in;
+}
+
+.lb-stage.is-zoomed {
+  cursor: grab;
+}
+
+.lb-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  transform-origin: center center;
+  transition: transform 0.14s ease-out;
+  user-select: none;
+}
+
+.lb-stage.is-dragging .lightbox-img {
+  transition: none;
+}
+
+.lb-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(10, 10, 13, 0.85);
+  color: #e4e4e7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 105;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.lb-nav:hover {
+  background: #181920;
+  border-color: var(--border-hover);
+  color: #ffffff;
+}
+
+.lb-nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lb-prev { left: 18px; }
+.lb-next { right: 18px; }
+
+.lb-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(10, 10, 13, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 10px 6px 14px;
+  backdrop-filter: blur(10px);
+  z-index: 105;
+}
+
+.lb-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lb-zoom {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 38px;
+  text-align: center;
+}
+
+.lb-btn {
+  background: #14151b;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.lb-btn:hover {
+  background: #1e2029;
+  border-color: var(--border-hover);
+}
+
+/* Shortcuts Modal */
+.help-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(0, 0, 0, 0.78);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  cursor: zoom-out;
+  backdrop-filter: blur(6px);
 }
 
-.lightbox-img {
-  max-width: 95vw;
-  max-height: 92dvh;
-  object-fit: contain;
-  border-radius: 14px;
+.help-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.help-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.help-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.help-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #d4d4d8;
+}
+
+.help-row kbd {
+  background: #121318;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text);
 }
 
 /* Toast */
@@ -396,4 +599,9 @@ html, body {
   .file-meta {
     display: none;
   }
+  .lb-stage {
+    padding: 16px 16px 76px;
+  }
+  .lb-prev { left: 10px; }
+  .lb-next { right: 10px; }
 }
