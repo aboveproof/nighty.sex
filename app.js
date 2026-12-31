@@ -1,9 +1,9 @@
 (() => {
   const ITEMS = [
-    { file: 'image.png', src: '/asset/image.png', mime: 'image/png', alt: 'image.png' },
-    { file: 'image2.jpg', src: '/asset/image2.jpg', mime: 'image/jpeg', alt: 'image2.jpg' },
-    { file: 'image3.jpg', src: '/asset/image3.jpg', mime: 'image/jpeg', alt: 'image3.jpg' },
-    { file: 'image4.jpg', src: '/asset/image4.jpg', mime: 'image/jpeg', alt: 'image4.jpg' },
+    { file: 'cafe.png', src: '/asset/cafe.png', mime: 'image/png', alt: 'Cafe' },
+    { file: 'proposal.jpg', src: '/asset/proposal.jpg', mime: 'image/jpeg', alt: 'Proposal' },
+    { file: 'wedding.jpg', src: '/asset/wedding.jpg', mime: 'image/jpeg', alt: 'Wedding' },
+    { file: 'paris.jpg', src: '/asset/paris.jpg', mime: 'image/jpeg', alt: 'Paris' },
   ];
 
   const viewerCard = document.getElementById('viewer-card');

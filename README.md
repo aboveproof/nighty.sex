@@ -14,7 +14,7 @@ OLED black media viewer with Discord Components V2 gallery embeds.
 
 - **OLED Preview Modal**: Centered `#000000` preview card displaying filename, MIME type, pixel dimensions, file size, copy link, raw open, and direct download controls.
 - **All-Images Filmstrip & Grid**: Switch between all images from the bottom thumbnail strip, toggle the all-images grid (`G`), or click any image for fullscreen zoom (`Z`).
-- **Keyboard & Touch Navigation**: Supports `←` / `→`, number keys `1`-`4`, `C` (copy link), `D` (download), `G` (grid), `Esc`, mobile swipe, and URL hash links (`/#image4.jpg`).
+- **Keyboard & Touch Navigation**: Supports `←` / `→`, number keys `1`-`4`, `G` (grid), `Esc`, mobile swipe, and URL hash links (`/#paris.jpg`).
 - **Discord Components V2 Embed**: Ships a `discord:component-embed` JSON block (`type: 17` Container + `type: 12` MediaGallery) listing every file in `asset/`, plus Open Graph and Twitter card fallbacks.
 
 ## Files
@@ -24,7 +24,7 @@ OLED black media viewer with Discord Components V2 gallery embeds.
 | `index.html` | Viewer markup, Discord Components V2 JSON embed, and Open Graph tags |
 | `style.css` | Pure `#000000` OLED layout, preview card, grid view, and zoom lightbox |
 | `app.js` | Gallery state, metadata readout, keyboard/touch controls, copy/download actions |
-| `asset/` | Hosted images (`image.png`, `image2.jpg`, `image3.jpg`, `image4.jpg`) |
+| `asset/` | Hosted images (`cafe.png`, `proposal.jpg`, `wedding.jpg`, `paris.jpg`) |
 | `vercel.json` | Static Vercel config and `/asset` rewrites |
 
 ## Run Locally
