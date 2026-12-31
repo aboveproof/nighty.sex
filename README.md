@@ -2,31 +2,32 @@
 
 # nighty.sex
 
-**A tiny, full-screen image gallery with an endlessly scrolling strip.**
+OLED black media viewer with Discord Components V2 gallery embeds.
 
-[View the site](https://nighty.sex/asset) · [Browse the images](https://github.com/aboveproof/nighty.sex/tree/main/asset)
-
-<br>
-
-<img src="asset/image.png" alt="First image in the nighty.sex gallery" width="560">
-
-<br><br>
-
-![HTML](https://img.shields.io/badge/HTML-static-E34F26?logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-no_framework-1572B6?logo=css&logoColor=white)
-![Vercel](https://img.shields.io/badge/deployed_on-Vercel-black?logo=vercel)
+[Open Site](https://nighty.sex) · [Browse Assets](https://github.com/aboveproof/nighty.sex/tree/main/asset)
 
 </div>
 
-## What is this?
+---
 
-nighty.sex is a single-page gallery built with plain HTML and CSS. Three images move across a black, full-screen canvas in a continuous loop. Hover over the gallery to pause it. When a visitor prefers reduced motion, the animation stops and the images can be scrolled horizontally instead.
+## Features
 
-The page also includes image-only Discord Components V2 link-preview data, plus Open Graph and Twitter image metadata as fallbacks. Vercel serves the same page at `/` and `/asset`.
+- **OLED Preview Modal**: Centered `#000000` preview card displaying filename, MIME type, pixel dimensions, file size, copy link, raw open, and direct download controls.
+- **All-Images Filmstrip & Grid**: Switch between all images from the bottom thumbnail strip, toggle the all-images grid (`G`), or click any image for fullscreen zoom (`Z`).
+- **Keyboard & Touch Navigation**: Supports `←` / `→`, number keys `1`-`4`, `C` (copy link), `D` (download), `G` (grid), `Esc`, mobile swipe, and URL hash links (`/#image4.jpg`).
+- **Discord Components V2 Embed**: Ships a `discord:component-embed` JSON block (`type: 17` Container + `type: 12` MediaGallery) listing every file in `asset/`, plus Open Graph and Twitter card fallbacks.
 
-## Run locally
+## Files
 
-There are no packages to install and no build step. Clone the repository and serve its root directory with any static file server. For example, with Python:
+| File | Purpose |
+| :--- | :--- |
+| `index.html` | Viewer markup, Discord Components V2 JSON embed, and Open Graph tags |
+| `style.css` | Pure `#000000` OLED layout, preview card, grid view, and zoom lightbox |
+| `app.js` | Gallery state, metadata readout, keyboard/touch controls, copy/download actions |
+| `asset/` | Hosted images (`image.png`, `image2.jpg`, `image3.jpg`, `image4.jpg`) |
+| `vercel.json` | Static Vercel config and `/asset` rewrites |
+
+## Run Locally
 
 ```bash
 git clone https://github.com/aboveproof/nighty.sex.git
@@ -34,22 +35,7 @@ cd nighty.sex
 python -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000). Opening `index.html` directly may also work, but a local server reproduces the root-relative asset paths used by the deployed site.
-
-## Make it yours
-
-| File | Purpose |
-| --- | --- |
-| `index.html` | Gallery markup, image alt text, Discord embed data, and social preview metadata |
-| `style.css` | Full-screen layout, animation speed, hover pause, and reduced-motion behavior |
-| `asset/` | The three gallery images |
-| `vercel.json` | Static deployment settings and `/asset` route rewrites |
-
-Replace the images in `asset/`, then update their paths in **both** the gallery markup and the preview metadata in `index.html`. Edit the image descriptions there as well. To change the scroll speed, adjust `30s` in `.marquee-track` in `style.css`.
-
-## Deploy
-
-Import the repository into Vercel. The included `vercel.json` selects a static deployment with the repository root as output and rewrites `/asset` to `index.html`. Set up your domain in Vercel if you want to use a different URL; update the absolute image and page URLs in `index.html` to match it.
+Open `http://localhost:8000`.
 
 ## License
 
